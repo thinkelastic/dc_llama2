@@ -24,3 +24,6 @@ romdisk.img:
 
 romdisk.o: romdisk.img
 	/opt/toolchains/dc/kos/utils/bin2o/bin2o romdisk.img romdisk romdisk.o
+
+cdi: $(target)
+	mkdcdisc -e $(target) -o $(target:.elf=.cdi)
